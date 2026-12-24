@@ -1,0 +1,105 @@
+---
+import '../styles/global.css';
+import FeaturedBuildCard from '../components/FeaturedBuildCard.astro';
+import BuildGridCard from '../components/BuildGridCard.astro';
+import { featuredBuild, otherBuilds } from '../data/builds';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Open-source utilities, browser extensions, and side experiments built by Amir Hossein Rassafi."
+    />
+    <meta property="og:title" content="Public Builds | Amir Hossein Rassafi" />
+    <meta
+      property="og:description"
+      content="Open-source utilities, browser extensions, and side experiments—built to stay fast, self-contained, and useful."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amir-h-rassafi.github.io/builds/" />
+    <link rel="canonical" href="https://amir-h-rassafi.github.io/builds/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+    <title>Public Builds | Amir Hossein Rassafi</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="topnav" aria-label="Site navigation">
+        <a href="/">Home</a>
+        <a href="/blog/">Blog</a>
+        <a href="/builds/" aria-current="page">Builds</a>
+        <a class="infra-review" href="/consultation/">Free Infra Review</a>
+        <a class="subscribe social-media-items" data-link-id="gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=amir.rassafi@gmail.com" target="_blank" rel="noopener noreferrer">Contact</a>
+      </nav>
+    </header>
+
+    <main class="builds-page">
+      <section class="builds-hero" aria-labelledby="builds-title">
+        <p class="eyebrow">Public builds &amp; experiments</p>
+        <h1 id="builds-title">Small tools built for curiosity and everyday use.</h1>
+        <p class="builds-lede">
+          Open-source utilities, browser extensions, and side experiments—built to stay fast, self-contained, and useful without unnecessary ceremony.
+        </p>
+      </section>
+
+      <section class="builds-featured" aria-label="Featured build">
+        <FeaturedBuildCard build={featuredBuild} />
+      </section>
+
+      <section class="builds-more" aria-labelledby="more-builds-title">
+        <div class="builds-section-head">
+          <div>
+            <p class="eyebrow">Selected repositories</p>
+            <h2 id="more-builds-title">More public experiments</h2>
+          </div>
+          <a
+            class="builds-more-link social-media-items"
+            data-link-id="builds_all_repos"
+            href="https://github.com/amir-h-rassafi?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            All repositories on GitHub <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="builds-grid">
+          {otherBuilds.map((build) => (
+            <BuildGridCard build={build} />
+          ))}
+        </div>
+      </section>
+    </main>
+
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-7B9L2V5DRV"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-7B9L2V5DRV');
+
+      var trackedLinks = document.getElementsByClassName('social-media-items');
+      if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) {
+        var contactLink = document.querySelector('[data-link-id="gmail"]');
+        contactLink.href = 'mailto:amir.rassafi@gmail.com';
+        contactLink.removeAttribute('target');
+        contactLink.removeAttribute('rel');
+      }
+      for (var i = 0; i < trackedLinks.length; i++) {
+        trackedLinks[i].addEventListener('click', function() {
+          gtag('event', 'click', {
+            event_category: 'Link Clicks',
+            event_label: this.getAttribute('data-link-id')
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

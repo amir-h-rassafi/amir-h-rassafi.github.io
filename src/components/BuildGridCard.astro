@@ -1,0 +1,29 @@
+---
+import type { BuildItem } from '../data/builds';
+
+interface Props {
+  build: BuildItem;
+}
+
+const { build } = Astro.props;
+---
+
+<article class="build-card" aria-labelledby={`build-${build.id}`}>
+  <p class="eyebrow build-card__category">{build.category}</p>
+  <h3 id={`build-${build.id}`}>{build.title}</h3>
+  <p class="build-card__summary">{build.summary}</p>
+  <div class="build-card__links">
+    {build.links.map((link) => (
+      <a
+        class="build-card__link social-media-items"
+        data-link-id={link.id}
+        href={link.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {link.label}
+        <span aria-hidden="true">↗</span>
+      </a>
+    ))}
+  </div>
+</article>
