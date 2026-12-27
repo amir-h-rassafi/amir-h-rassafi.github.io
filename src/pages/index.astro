@@ -1,8 +1,5 @@
 ---
 import '../styles/global.css';
-import FeaturedBuildCard from '../components/FeaturedBuildCard.astro';
-import BuildGridCard from '../components/BuildGridCard.astro';
-import { featuredBuild, otherBuilds } from '../data/builds';
 
 const nodes = [
   { label: 'GitHub', href: 'https://github.com/amir-h-rassafi', id: 'github', icon: 'fa-github', brand: 'github' },
@@ -96,28 +93,6 @@ const nodes = [
             <span class="robot-label">Ask my AI</span>
           </button>
           <p class="ai-teaser-status" id="ai-teaser-status" role="status"></p>
-        </div>
-      </section>
-
-      <section class="home-builds" id="builds" aria-labelledby="home-builds-title">
-        <div class="home-builds__inner">
-          <div class="builds-section-head">
-            <div>
-              <p class="eyebrow">Public builds &amp; experiments</p>
-              <h2 id="home-builds-title">Built for fun and everyday use.</h2>
-            </div>
-            <a class="builds-more-link" href="/builds/">
-              View all builds <span aria-hidden="true">→</span>
-            </a>
-          </div>
-
-          <FeaturedBuildCard build={featuredBuild} />
-
-          <div class="builds-grid">
-            {otherBuilds.map((build) => (
-              <BuildGridCard build={build} />
-            ))}
-          </div>
         </div>
       </section>
 

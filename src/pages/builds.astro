@@ -1,8 +1,6 @@
 ---
 import '../styles/global.css';
-import FeaturedBuildCard from '../components/FeaturedBuildCard.astro';
-import BuildGridCard from '../components/BuildGridCard.astro';
-import { featuredBuild, otherBuilds } from '../data/builds';
+import { builds } from '../data/builds';
 ---
 
 <!doctype html>
@@ -14,10 +12,10 @@ import { featuredBuild, otherBuilds } from '../data/builds';
       name="description"
       content="Open-source utilities, browser extensions, and side experiments built by Amir Hossein Rassafi."
     />
-    <meta property="og:title" content="Public Builds | Amir Hossein Rassafi" />
+    <meta property="og:title" content="Builds | Amir Hossein Rassafi" />
     <meta
       property="og:description"
-      content="Open-source utilities, browser extensions, and side experiments—built to stay fast, self-contained, and useful."
+      content="Small open-source tools and experiments built by Amir Hossein Rassafi."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://amir-h-rassafi.github.io/builds/" />
@@ -27,7 +25,7 @@ import { featuredBuild, otherBuilds } from '../data/builds';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
-    <title>Public Builds | Amir Hossein Rassafi</title>
+    <title>Builds | Amir Hossein Rassafi</title>
   </head>
   <body>
     <header class="topbar">
@@ -41,41 +39,49 @@ import { featuredBuild, otherBuilds } from '../data/builds';
     </header>
 
     <main class="builds-page">
-      <section class="builds-hero" aria-labelledby="builds-title">
-        <p class="eyebrow">Public builds &amp; experiments</p>
-        <h1 id="builds-title">Small tools built for curiosity and everyday use.</h1>
-        <p class="builds-lede">
-          Open-source utilities, browser extensions, and side experiments—built to stay fast, self-contained, and useful without unnecessary ceremony.
-        </p>
-      </section>
-
-      <section class="builds-featured" aria-label="Featured build">
-        <FeaturedBuildCard build={featuredBuild} />
-      </section>
-
-      <section class="builds-more" aria-labelledby="more-builds-title">
-        <div class="builds-section-head">
-          <div>
-            <p class="eyebrow">Selected repositories</p>
-            <h2 id="more-builds-title">More public experiments</h2>
-          </div>
-          <a
-            class="builds-more-link social-media-items"
-            data-link-id="builds_all_repos"
-            href="https://github.com/amir-h-rassafi?tab=repositories"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            All repositories on GitHub <span aria-hidden="true">→</span>
-          </a>
+      <header class="builds-header">
+        <div>
+          <h1 id="builds-title">Builds</h1>
+          <p class="builds-lede">Small open-source tools and experiments.</p>
         </div>
+        <a
+          class="build-link social-media-items"
+          data-link-id="builds_all_repos"
+          href="https://github.com/amir-h-rassafi?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          All on GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </header>
 
-        <div class="builds-grid">
-          {otherBuilds.map((build) => (
-            <BuildGridCard build={build} />
-          ))}
-        </div>
-      </section>
+      <ul class="builds-list" aria-labelledby="builds-title">
+        {builds.map((build) => (
+          <li class="build-row">
+            <div class="build-row__main">
+              <div class="build-row__head">
+                <h2>{build.title}</h2>
+                <span class="build-row__category">{build.category}</span>
+              </div>
+              <p class="build-row__goal">{build.goal}</p>
+            </div>
+            <div class="build-row__links">
+              {build.links.map((link) => (
+                <a
+                  class={`build-link${link.primary ? ' build-link--primary' : ''} social-media-items`}
+                  data-link-id={link.id}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {link.label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
     </main>
 
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-7B9L2V5DRV"></script>
