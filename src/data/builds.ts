@@ -15,10 +15,29 @@ export interface BuildItem {
 
 export const builds: BuildItem[] = [
   {
+    id: 'ai-power-atlas',
+    title: 'AI Power Atlas',
+    category: 'Data Atlas · 3D Map',
+    goal: 'Live observatory tracking global AI adoption, compute campuses, energy grids, chip supply chains, and stack trends across countries.',
+    links: [
+      {
+        label: 'Live Atlas',
+        href: 'https://ai-power-atlas.amir-rassafi.workers.dev/',
+        id: 'build_ai_power_atlas_live',
+        primary: true
+      },
+      {
+        label: 'GitHub',
+        href: 'https://github.com/amir-h-rassafi/ai-power-atlas',
+        id: 'build_ai_power_atlas_github'
+      }
+    ]
+  },
+  {
     id: 'frontier-rss-reader',
     title: 'Frontier AI Feed Reader',
     category: 'Chrome Extension',
-    goal: 'Follow 14 frontier AI labs and engineering blogs across Chrome New Tab, Side Panel, and popup—zero dependencies, zero tracking.',
+    goal: 'Follow 17 frontier AI labs and engineering blogs sorted into seven layers across Chrome New Tab and Side Panel—zero dependencies, zero tracking.',
     links: [
       {
         label: 'Install',
