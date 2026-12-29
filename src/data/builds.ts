@@ -22,7 +22,7 @@ export const builds: BuildItem[] = [
     links: [
       {
         label: 'Live Atlas',
-        href: 'https://ai-power-atlas.amir-rassafi.workers.dev/',
+        href: 'https://amir-h-rassafi.github.io/ai-power-atlas/',
         id: 'build_ai_power_atlas_live',
         primary: true
       },
