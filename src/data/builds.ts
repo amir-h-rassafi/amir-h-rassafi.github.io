@@ -17,7 +17,7 @@ export const builds: BuildItem[] = [
   {
     id: 'ai-power-atlas',
     title: 'AI Power Atlas',
-    category: 'Data Atlas · 3D Map',
+    category: 'Data Atlas · World Map',
     goal: 'Live observatory tracking global AI adoption, compute campuses, energy grids, chip supply chains, and stack trends across countries.',
     links: [
       {
