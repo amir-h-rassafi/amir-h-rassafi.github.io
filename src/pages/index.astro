@@ -25,10 +25,7 @@ const nodes = [
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preconnect" href="https://subscribe-forms.beehiiv.com" />
-    <link rel="prefetch" href="/blog/" />
     <link rel="prefetch" href="/builds/" />
-    <link rel="prefetch" href="https://subscribe-forms.beehiiv.com/v3/loader.js" as="script" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <title>Amir Hossein Rassafi</title>
@@ -37,7 +34,6 @@ const nodes = [
     <header class="topbar">
       <nav class="topnav" aria-label="Site navigation">
         <a href="/" aria-current="page">Home</a>
-        <a href="/blog/">Blog</a>
         <a href="/builds/">Builds</a>
         <a class="infra-review" href="/consultation/">Free Infra Review</a>
         <a class="ask-gate" href="#ask" hidden>Ask Amir Agent</a>
@@ -104,10 +100,9 @@ const nodes = [
           </div>
           <form class="ask-card" id="ask-form">
             <div class="subscription-gate" id="subscription-gate">
-              <p>Subscribe to the newsletter before using Ask Amir Agent.</p>
+              <p>Unlock Ask Amir Agent to try the prototype.</p>
               <div class="gate-actions">
-                <a class="action social-media-items" data-link-id="newsletter" href="/blog/">Subscribe</a>
-                <button type="button" id="unlock-ask">I subscribed</button>
+                <button type="button" id="unlock-ask">Unlock</button>
               </div>
             </div>
             <label class="sr-only" for="ask-input">Ask a question about Amir</label>
@@ -184,7 +179,7 @@ const nodes = [
       var askUnlocked = localStorage.getItem('amirNewsletterSubscribed') === 'true';
       var answers = [
         { terms: ['cv', 'resume'], text: "You can download Amir's latest CV from the CV button near the intro." },
-        { terms: ['writing', 'blog', 'beehiiv', 'newsletter', 'medium', 'post'], text: 'Beehiiv is the main publishing source. Medium is kept as a public mirror for posts.' },
+        { terms: ['writing', 'medium', 'post'], text: 'Amir shares articles and notes on Medium.' },
         { terms: ['contact', 'email', 'reach'], text: 'Use the Contact button at the top right to email Amir directly.' },
         { terms: ['github', 'code', 'project'], text: 'GitHub is linked from the profile icons. It is the best place to inspect public code and projects.' },
         { terms: ['think', 'opinion', 'topic', 'leadership', 'architecture', 'product', 'ai', 'team'], text: 'Based on the public context here, Amir probably looks for pragmatic systems, clear ownership, low-drama execution, and ideas that survive real pressure rather than sounding clever only in theory.' },

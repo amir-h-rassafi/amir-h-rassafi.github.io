@@ -393,25 +393,6 @@ h1 {
   }
 }
 
-.blog-page {
-  scroll-margin-top: 90px;
-  padding: 84px clamp(24px, 5vw, 72px) 96px;
-  border-top: 1px solid var(--line);
-  background: #ffffff;
-}
-
-.blog-page--subscribe {
-  display: grid;
-  align-items: center;
-  min-height: calc(100vh - 72px);
-}
-
-.blog-page--subscribe .section-inner {
-  grid-template-columns: minmax(280px, 760px);
-  justify-content: center;
-  width: 100%;
-}
-
 .section-inner {
   display: grid;
   grid-template-columns: minmax(260px, 0.76fr) minmax(300px, 0.9fr);
@@ -449,57 +430,6 @@ h2 {
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.72;
-}
-
-.beehiiv-card {
-  position: relative;
-  min-height: 188px;
-  padding: clamp(18px, 3vw, 28px);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  background: var(--surface);
-  box-shadow: 0 18px 44px rgba(16, 24, 40, 0.06);
-}
-
-
-.beehiiv-loading {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 42px;
-  color: var(--muted);
-  font-size: 0.95rem;
-  font-weight: 500;
-}
-
-.loading-dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--ink);
-  animation: loading-pulse 1s ease-in-out infinite;
-}
-
-.beehiiv-card:has(iframe, form, input[type="email"], input[name="email"]) .beehiiv-loading {
-  display: none;
-}
-
-@keyframes loading-pulse {
-  0%,
-  100% {
-    opacity: 0.28;
-    transform: scale(0.88);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.beehiiv-card iframe {
-  width: 100%;
-  max-width: 100%;
 }
 
 .ask-section {
@@ -653,7 +583,6 @@ h2 {
 .profile-link:focus-visible,
 .profile-photo:focus-visible,
 .ai-teaser:focus-visible,
-.beehiiv-card:focus-within,
 .ask-card:focus-within {
   outline: 3px solid rgba(17, 24, 39, 0.14);
   outline-offset: 4px;
@@ -753,16 +682,10 @@ h2 {
     height: 6px;
   }
 
-  .blog-page,
   .ask-section {
     padding: 56px 18px 64px;
   }
 
-  .blog-page--subscribe {
-    min-height: auto;
-  }
-
-  .beehiiv-card,
   .ask-card {
     padding: 14px;
     border-radius: 14px;
